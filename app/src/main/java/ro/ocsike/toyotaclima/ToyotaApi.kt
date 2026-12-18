@@ -187,6 +187,7 @@ class ToyotaApi(private val prefs: Prefs) {
             "x-correlationid" to UUID.randomUUID().toString(),
             "x-appversion" to CLIENT_VERSION,
             "x-channel" to "ONEAPP",
+            "x-osname" to "Android",
             "x-brand" to "T",
             "x-region" to "EU",
             "x-user-region" to "EU",
