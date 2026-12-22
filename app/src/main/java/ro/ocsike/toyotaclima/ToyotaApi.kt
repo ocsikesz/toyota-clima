@@ -27,7 +27,11 @@ class ToyotaApi(private val prefs: Prefs) {
         private const val CLIENT_ID = "oneapp"
         private const val REDIRECT_URI = "com.toyota.oneapp:/oauth2Callback"
         private const val API_KEY = "tTZipv6liF74PwMfk9Ed68AQ0bISswwf3iHQdqcF"
-        private const val CLIENT_VERSION = "2.14.0"
+
+        // Din 16.12.2026 Toyota respinge cererile fără x-osname și versiunile vechi ale aplicației.
+        // CLIENT_VERSION este și cheia HMAC pentru x-client-ref.
+        private const val CLIENT_VERSION = "2.26.1"
+        private const val CLIENT_OS_NAME = "Android"
 
         private const val VEHICLES_ENDPOINT = "/v2/vehicle/guid"
         private const val CLIMATE_CONTROL_ENDPOINT = "/v2/remote/climate-control"
@@ -186,6 +190,7 @@ class ToyotaApi(private val prefs: Prefs) {
             "x-client-ref" to hmacSha256Hex(CLIENT_VERSION, uuid),
             "x-correlationid" to UUID.randomUUID().toString(),
             "x-appversion" to CLIENT_VERSION,
+            "x-osname" to CLIENT_OS_NAME,
             "x-channel" to "ONEAPP",
             "x-brand" to "T",
             "x-region" to "EU",
